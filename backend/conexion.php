@@ -4,7 +4,7 @@ class Conexion {
     private $servidor = "localhost";
     private $usuario = "root";
     private $password = "root";
-    private $baseDatos = "sexto";
+    private $baseDatos = "clientes";
     public function conectar() {
         $conexion = new mysqli(
             $this->servidor,
