@@ -1,26 +1,21 @@
-<?php
 
+<?php
 class Conexion {
     private $servidor = "localhost";
-    private $usuario = "admin";
-    private $password = "admin";
-    private $baseDatos = "aguilerabank";
-    private $puerto = "5432";
-
+    private $usuario = "root";
+    private $password = "root";
+    private $baseDatos = "sexto";
     public function conectar() {
-        try {
-            $conexion = new PDO(
-                "pgsql:host={$this->servidor};port={$this->puerto};dbname={$this->baseDatos}",
-                $this->usuario,
-                $this->password
-            );
-
-            $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-            return $conexion;
-
-        } catch (PDOException $e) {
-            die("Error de conexión: " . $e->getMessage());
+        $conexion = new mysqli(
+            $this->servidor,
+            $this->usuario,
+            $this->password,
+            $this->baseDatos
+        );
+        if ($conexion->connect_error) {
+            die("Error de conexión");
         }
+        $conexion->set_charset("utf8mb4");
+        return $conexion;
     }
 }
